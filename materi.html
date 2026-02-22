@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MTKducation - Materi</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+      crossorigin="anonymous" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-logo">∑</span>
+          <div class="brand-text">
+            <span class="brand-title">MTKducation</span>
+            <span class="brand-subtitle">Belajar Materi Limit</span>
+          </div>
+        </div>
+        <button
+          class="nav-hamburger"
+          type="button"
+          aria-label="Buka menu"
+          aria-expanded="false">
+          <span class="nav-hamburger-bar"></span>
+          <span class="nav-hamburger-bar"></span>
+          <span class="nav-hamburger-bar"></span>
+        </button>
+        <nav class="nav" aria-hidden="true">
+          <a href="index.html" class="nav-link">Beranda</a>
+          <a href="materi.html" class="nav-link active">Materi</a>
+          <a href="drill.html" class="nav-link">Drill Soal</a>
+          <a href="kredit.html" class="nav-link">Kredit</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="container">
+        <h1 class="page-title">Materi & Latihan Soal</h1>
+
+        <section class="card">
+          <p class="card-subtitle">
+            Pilih salah satu materi di bawah ini. Setiap materi berisi
+            <strong>video</strong>, <strong>file rangkuman</strong>, dan
+            <strong>latihan soal</strong> dengan pembahasan.
+          </p>
+
+          <div class="materi-list">
+            <!-- Materi 1 -->
+            <article class="materi-box">
+              <button
+                class="materi-box-title materi-toggle"
+                type="button"
+                data-materi="1"
+                aria-expanded="false">
+                Materi 1: Limit Aljabar
+              </button>
+
+              <div class="materi-panel" data-panel="1" hidden>
+                <div class="materi-section">
+                  <h3 class="materi-section-title">Video Materi</h3>
+                  <div class="video-wrapper">
+                    <iframe
+                      src="https://www.youtube.com/embed/VkFCxipsQ_s"
+                      title="Video materi limit aljabar"
+                      frameborder="0"
+                      allow="
+                        accelerometer;
+                        autoplay;
+                        clipboard-write;
+                        encrypted-media;
+                        gyroscope;
+                        picture-in-picture;
+                        web-share;
+                      "
+                      allowfullscreen></iframe>
+                  </div>
+                </div>
+
+                <div
+                  class="materi-menu-grid"
+                  role="navigation"
+                  aria-label="Menu materi 1">
+                  <button
+                    class="materi-menu-tile"
+                    type="button"
+                    data-open="quiz"
+                    data-materi="1">
+                    Latihan Soal
+                  </button>
+                  <button
+                    class="materi-menu-tile"
+                    type="button"
+                    data-open="summary"
+                    data-materi="1">
+                    Rangkuman Materi
+                  </button>
+                </div>
+
+                <div
+                  class="materi-subpanel"
+                  data-subpanel="quiz"
+                  data-materi="1"
+                  hidden>
+                  <h3 class="materi-section-title">Latihan Soal</h3>
+                  <div id="materi-1-quiz" class="quiz-container"></div>
+                  <div class="quiz-actions">
+                    <button id="materi-1-check" class="btn btn-primary">
+                      Periksa Jawaban
+                    </button>
+                    <button id="materi-1-reset" class="btn btn-ghost">
+                      Ulangi
+                    </button>
+                  </div>
+                  <div
+                    id="materi-1-result"
+                    class="quiz-result"
+                    aria-live="polite"></div>
+                </div>
+
+                <div
+                  class="materi-subpanel"
+                  data-subpanel="summary"
+                  data-materi="1"
+                  hidden>
+                  <h3 class="materi-section-title">Rangkuman Materi</h3>
+                  <div class="rangkuman-wrapper">
+                    <p class="rangkuman-note">
+                      File rangkuman materi limit aljabar. Kamu bisa mengganti
+                      link ini dengan file PDF atau dokumen lain.
+                    </p>
+                    <a
+                      href="assets/dokumen/aljabar.pdf"
+                      class="rangkuman-link"
+                      target="_blank"
+                      rel="noopener">
+                      📄 Unduh Rangkuman Limit Aljabar (PDF)
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Materi 2 -->
+            <article class="materi-box">
+              <button
+                class="materi-box-title materi-toggle"
+                type="button"
+                data-materi="2"
+                aria-expanded="false">
+                Materi 2: Limit Trigonometri
+              </button>
+
+              <div class="materi-panel" data-panel="2" hidden>
+                <div class="materi-section">
+                  <h3 class="materi-section-title">Video Materi</h3>
+                  <div class="video-wrapper">
+                    <iframe
+                      src="https://www.youtube.com/embed/_gaaD3OK1vI"
+                      title="Limit Trigonometri - Video Materi"
+                      frameborder="0"
+                      allow="
+                        accelerometer;
+                        autoplay;
+                        clipboard-write;
+                        encrypted-media;
+                        gyroscope;
+                        picture-in-picture;
+                        web-share;
+                      "
+                      allowfullscreen></iframe>
+                  </div>
+                </div>
+
+                <div
+                  class="materi-menu-grid"
+                  role="navigation"
+                  aria-label="Menu materi 2">
+                  <button
+                    class="materi-menu-tile"
+                    type="button"
+                    data-open="quiz"
+                    data-materi="2">
+                    Latihan Soal
+                  </button>
+                  <button
+                    class="materi-menu-tile"
+                    type="button"
+                    data-open="summary"
+                    data-materi="2">
+                    Rangkuman Materi
+                  </button>
+                </div>
+
+                <div
+                  class="materi-subpanel"
+                  data-subpanel="quiz"
+                  data-materi="2"
+                  hidden>
+                  <h3 class="materi-section-title">Latihan Soal</h3>
+                  <div id="materi-2-quiz" class="quiz-container"></div>
+                  <div class="quiz-actions">
+                    <button id="materi-2-check" class="btn btn-primary">
+                      Periksa Jawaban
+                    </button>
+                    <button id="materi-2-reset" class="btn btn-ghost">
+                      Ulangi
+                    </button>
+                  </div>
+                  <div
+                    id="materi-2-result"
+                    class="quiz-result"
+                    aria-live="polite"></div>
+                </div>
+
+                <div
+                  class="materi-subpanel"
+                  data-subpanel="summary"
+                  data-materi="2"
+                  hidden>
+                  <h3 class="materi-section-title">Rangkuman Materi</h3>
+                  <div class="rangkuman-wrapper">
+                    <p class="rangkuman-note">
+                      File rangkuman materi limit trigonometri.
+                    </p>
+                    <a
+                      href="assets/dokumen/trigonometri.docx"
+                      class="rangkuman-link"
+                      target="_blank"
+                      rel="noopener">
+                      📄 Unduh Rangkuman Limit Trigonometri (PDF)
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Materi 3 -->
+            <article class="materi-box">
+              <button
+                class="materi-box-title materi-toggle"
+                type="button"
+                data-materi="3"
+                aria-expanded="false">
+                Materi 3: Limit Tak Hingga
+              </button>
+
+              <div class="materi-panel" data-panel="3" hidden>
+                <div class="materi-section">
+                  <h3 class="materi-section-title">Video Materi</h3>
+                  <div class="video-wrapper">
+                    <iframe
+                      src="https://www.youtube.com/embed/lJEm6h1KauA"
+                      title="Video materi limit tak hingga"
+                      frameborder="0"
+                      allow="
+                        accelerometer;
+                        autoplay;
+                        clipboard-write;
+                        encrypted-media;
+                        gyroscope;
+                        picture-in-picture;
+                        web-share;
+                      "
+                      allowfullscreen></iframe>
+                  </div>
+                </div>
+
+                <div
+                  class="materi-menu-grid"
+                  role="navigation"
+                  aria-label="Menu materi 3">
+                  <button
+                    class="materi-menu-tile"
+                    type="button"
+                    data-open="quiz"
+                    data-materi="3">
+                    Latihan Soal
+                  </button>
+                  <button
+                    class="materi-menu-tile"
+                    type="button"
+                    data-open="summary"
+                    data-materi="3">
+                    Rangkuman Materi
+                  </button>
+                </div>
+
+                <div
+                  class="materi-subpanel"
+                  data-subpanel="quiz"
+                  data-materi="3"
+                  hidden>
+                  <h3 class="materi-section-title">Latihan Soal</h3>
+                  <div id="materi-3-quiz" class="quiz-container"></div>
+                  <div class="quiz-actions">
+                    <button id="materi-3-check" class="btn btn-primary">
+                      Periksa Jawaban
+                    </button>
+                    <button id="materi-3-reset" class="btn btn-ghost">
+                      Ulangi
+                    </button>
+                  </div>
+                  <div
+                    id="materi-3-result"
+                    class="quiz-result"
+                    aria-live="polite"></div>
+                </div>
+
+                <div
+                  class="materi-subpanel"
+                  data-subpanel="summary"
+                  data-materi="3"
+                  hidden>
+                  <h3 class="materi-section-title">Rangkuman Materi</h3>
+                  <div class="rangkuman-wrapper">
+                    <p class="rangkuman-note">
+                      File rangkuman materi limit tak hingga.
+                    </p>
+                    <a
+                      href="assets/dokumen/tak_hingga.docx"
+                      class="rangkuman-link"
+                      target="_blank"
+                      rel="noopener">
+                      📄 Unduh Rangkuman Limit Tak Hingga (PDF)
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span
+          >© <span id="year"></span> AMERTA | XII 2 - SMAN 2 Taruna Pamong Praja
+          Jawa Timur</span
+        >
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+      crossorigin="anonymous"></script>
+    <script src="js/data-soal.js"></script>
+    <script src="js/quiz-engine.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.QuizEngine || !window.quizData) return;
+
+        // helper: in-place Fisher-Yates shuffle for arrays
+        function shuffleArray(a) {
+          for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = a[i];
+            a[i] = a[j];
+            a[j] = tmp;
+          }
+          return a;
+        }
+
+        const configs = [
+          { id: "1", key: "materi1" },
+          { id: "2", key: "materi2" },
+          { id: "3", key: "materi3" },
+          { id: "4", key: "materi4" },
+        ];
+
+        configs.forEach(function (cfg) {
+          const data = window.quizData[cfg.key];
+          if (!data) return;
+
+          // ambil salinan pool soal, acak, lalu batasi maksimal 3 soal
+          const pool = Array.isArray(data) ? data.slice() : [];
+          shuffleArray(pool);
+          const questions = pool.slice(0, Math.min(3, pool.length));
+
+          const quizEl = document.getElementById("materi-" + cfg.id + "-quiz");
+          const resultEl = document.getElementById(
+            "materi-" + cfg.id + "-result",
+          );
+          const checkBtn = document.getElementById(
+            "materi-" + cfg.id + "-check",
+          );
+          const resetBtn = document.getElementById(
+            "materi-" + cfg.id + "-reset",
+          );
+          if (!quizEl || !resultEl || !checkBtn || !resetBtn) return;
+          const quiz = window.QuizEngine.createQuiz(quizEl, questions, {
+            showExplanationOnCheck: true,
+          });
+
+          checkBtn.addEventListener("click", function () {
+            quiz.check(resultEl);
+          });
+
+          resetBtn.addEventListener("click", function () {
+            quiz.reset(resultEl);
+          });
+        });
+
+        // Accordion: buka/tutup panel materi
+        const toggles = Array.prototype.slice.call(
+          document.querySelectorAll(".materi-toggle"),
+        );
+
+        toggles.forEach(function (toggle) {
+          toggle.addEventListener("click", function () {
+            const id = toggle.getAttribute("data-materi");
+            const panel = document.querySelector(
+              '.materi-panel[data-panel="' + id + '"]',
+            );
+            if (!panel) return;
+
+            const expanded = toggle.getAttribute("aria-expanded") === "true";
+            toggle.setAttribute("aria-expanded", expanded ? "false" : "true");
+            panel.hidden = false;
+            panel.classList.toggle("is-open", !expanded);
+            if (expanded) {
+              // jika ditutup, juga sembunyikan subpanel di dalamnya
+              const innerPanels = Array.prototype.slice.call(
+                panel.querySelectorAll(".materi-subpanel"),
+              );
+              innerPanels.forEach(function (p) {
+                p.classList.remove("is-active");
+                p.hidden = true;
+              });
+              const tiles = Array.prototype.slice.call(
+                panel.querySelectorAll(".materi-menu-tile"),
+              );
+              tiles.forEach(function (t) {
+                t.classList.remove("active");
+              });
+            }
+          });
+        });
+
+        // Menu dalam materi: buka Latihan Soal / Rangkuman
+        const menuTiles = Array.prototype.slice.call(
+          document.querySelectorAll(".materi-menu-tile"),
+        );
+
+        function openSubpanel(materiId, subKey) {
+          const panels = Array.prototype.slice.call(
+            document.querySelectorAll(
+              '.materi-subpanel[data-materi="' + materiId + '"]',
+            ),
+          );
+          panels.forEach(function (p) {
+            const key = p.getAttribute("data-subpanel");
+            const active = key === subKey;
+            p.hidden = !active;
+            p.classList.toggle("is-active", active);
+          });
+
+          const tiles = Array.prototype.slice.call(
+            document.querySelectorAll(
+              '.materi-menu-tile[data-materi="' + materiId + '"]',
+            ),
+          );
+          tiles.forEach(function (t) {
+            t.classList.toggle(
+              "active",
+              t.getAttribute("data-open") === subKey,
+            );
+          });
+        }
+
+        menuTiles.forEach(function (tile) {
+          tile.addEventListener("click", function () {
+            const materiId = tile.getAttribute("data-materi");
+            const key = tile.getAttribute("data-open");
+
+            // pastikan panel materi terbuka
+            const toggle = document.querySelector(
+              '.materi-toggle[data-materi="' + materiId + '"]',
+            );
+            const panel = document.querySelector(
+              '.materi-panel[data-panel="' + materiId + '"]',
+            );
+            if (toggle && panel && panel.hidden) {
+              toggle.setAttribute("aria-expanded", "true");
+              panel.hidden = false;
+            }
+
+            openSubpanel(materiId, key);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

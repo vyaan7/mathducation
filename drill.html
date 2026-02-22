@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTKducation - Latihan Soal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo">∑</span>
+        <div class="brand-text">
+          <span class="brand-title">MTKducation</span>
+          <span class="brand-subtitle">Latihan Soal Matematika</span>
+        </div>
+      </div>
+      <button class="nav-hamburger" type="button" aria-label="Buka menu" aria-expanded="false">
+        <span class="nav-hamburger-bar"></span>
+        <span class="nav-hamburger-bar"></span>
+        <span class="nav-hamburger-bar"></span>
+      </button>
+      <nav class="nav" aria-hidden="true">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="materi.html" class="nav-link">Materi</a>
+        <a href="drill.html" class="nav-link active">Drill Soal</a>
+        <a href="kredit.html" class="nav-link">Kredit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <h1 class="page-title">Latihan Soal</h1>
+      <section class="card">
+        <p class="card-subtitle">
+          Ikuti alur berikut: <strong>pilih materi</strong> → <strong>tentukan jumlah soal</strong> →
+          <strong>kerjakan</strong> → <strong>lihat pembahasan</strong>
+        </p>
+
+        <div class="drill-setup">
+          <div class="drill-setup-row">
+            <label class="drill-field">
+              <span class="drill-label">Pilih materi</span>
+              <select id="drill-materi" class="drill-select">
+                <option value="all">Semua materi</option>
+                <option value="materi1">Materi 1 - limit Aljabar</option>
+                <option value="materi2">Materi 2 - limit Trigonometri</option>
+                <option value="materi3">Materi 3 - limit Tak Hingga</option>
+              </select>
+            </label>
+            <label class="drill-field">
+              <span class="drill-label">Jumlah soal</span>
+              <input
+                id="drill-count"
+                class="drill-input"
+                type="number"
+                min="1"
+                step="1"
+                placeholder="Contoh: 5"
+              />
+              <span id="drill-count-hint" class="drill-hint">
+                Biarkan kosong untuk memakai semua soal di materi terpilih.
+              </span>
+            </label>
+          </div>
+          <button id="drill-start" class="btn btn-primary drill-start">Mulai Pengerjaan</button>
+        </div>
+
+        <div id="drill-quiz" class="quiz-container">
+          <p class="quiz-empty">
+            Pilih materi dan jumlah soal di atas, lalu tekan <strong>Mulai Pengerjaan</strong> untuk memulai.
+          </p>
+        </div>
+
+        <div class="quiz-actions">
+          <button id="drill-check" class="btn btn-primary">Hitung Nilai</button>
+          <button id="drill-reset" class="btn btn-ghost">Ulangi Latihan Ini</button>
+        </div>
+
+        <div id="drill-result" class="quiz-result" aria-live="polite"></div>
+        <div id="drill-quote" class="quiz-quote"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> AMERTA | XII 2 - SMAN 2 Taruna Pamong Praja Jawa Timur</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="js/data-soal.js"></script>
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!window.QuizEngine || !window.quizData) return;
+
+      const quizEl = document.getElementById("drill-quiz");
+      const resultEl = document.getElementById("drill-result");
+      const quoteEl = document.getElementById("drill-quote");
+      const materiSelect = document.getElementById("drill-materi");
+      const countInput = document.getElementById("drill-count");
+      const countHint = document.getElementById("drill-count-hint");
+      const startBtn = document.getElementById("drill-start");
+      const checkBtn = document.getElementById("drill-check");
+      const resetBtn = document.getElementById("drill-reset");
+
+      if (!quizEl || !resultEl || !quoteEl || !materiSelect || !countInput || !startBtn) return;
+
+      function getQuestionsByMateri(key) {
+        const data = window.quizData;
+        if (!data) return [];
+
+        if (key === "all") {
+          return []
+            .concat(data.materi1 || [])
+            .concat(data.materi2 || [])
+            .concat(data.materi3 || []);
+        }
+
+        return data[key] ? data[key].slice() : [];
+      }
+
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = array[i];
+          array[i] = array[j];
+          array[j] = temp;
+        }
+        return array;
+      }
+
+      function getQuote(score) {
+        if (score === 100) {
+          return "Luar biasa! Semua benar. Pertahankan konsistensimu.";
+        } else if (score >= 80) {
+          return "Hampir sempurna! Sedikit lagi kamu bisa 100%.";
+        } else if (score >= 60) {
+          return "Cukup baik, tapi masih ada ruang untuk diperbaiki. Yuk ulangi lagi.";
+        } else if (score > 0) {
+          return "Jangan menyerah. Salah itu wajar, yang penting terus belajar.";
+        }
+        return "Setiap ahli pernah mulai dari nol. Coba dulu, lalu belajar dari hasilnya.";
+      }
+
+      function updateCountHint() {
+        const key = materiSelect.value || "all";
+        const total = getQuestionsByMateri(key).length;
+        if (countHint) {
+          if (total > 0) {
+            countHint.textContent =
+              "Tersedia " +
+              total +
+              " soal. Biarkan kosong untuk memakai semua soal di materi ini.";
+          } else {
+            countHint.textContent = "Belum ada soal untuk materi ini.";
+          }
+        }
+        if (total > 0) {
+          countInput.max = String(total);
+        } else {
+          countInput.removeAttribute("max");
+        }
+      }
+
+      let currentConfig = {
+        materiKey: null,
+        count: null
+      };
+      let currentQuiz = null;
+
+      function buildQuiz(materiKey, desiredCount) {
+        const allQuestions = getQuestionsByMateri(materiKey);
+        if (!allQuestions.length) {
+          quizEl.innerHTML =
+            '<p class="quiz-empty">Belum ada soal untuk materi ini.</p>';
+          currentQuiz = null;
+          resultEl.textContent = "";
+          quoteEl.textContent = "";
+          return;
+        }
+
+        let n = parseInt(desiredCount, 10);
+        if (!(n > 0)) {
+          n = allQuestions.length;
+        }
+        if (n > allQuestions.length) {
+          n = allQuestions.length;
+        }
+
+        const subset = shuffle(allQuestions.slice()).slice(0, n);
+        currentQuiz = window.QuizEngine.createQuiz(quizEl, subset, {
+          showExplanationOnCheck: true
+        });
+        resultEl.textContent = "";
+        quoteEl.textContent = "";
+      }
+
+      updateCountHint();
+
+      materiSelect.addEventListener("change", function () {
+        updateCountHint();
+      });
+
+      startBtn.addEventListener("click", function () {
+        const key = materiSelect.value || "all";
+        const countValue = countInput.value;
+        currentConfig.materiKey = key;
+        currentConfig.count = countValue;
+        buildQuiz(key, countValue);
+      });
+
+      checkBtn.addEventListener("click", function () {
+        if (!currentQuiz) return;
+        const score = currentQuiz.check(resultEl);
+        if (typeof score === "number") {
+          quoteEl.textContent = getQuote(score);
+        }
+      });
+
+      resetBtn.addEventListener("click", function () {
+        if (!currentConfig.materiKey) {
+          quizEl.innerHTML =
+            '<p class="quiz-empty">Pilih materi dan jumlah soal terlebih dahulu, lalu tekan <strong>Mulai Drill</strong>.</p>';
+          resultEl.textContent = "";
+          quoteEl.textContent = "";
+          return;
+        }
+        buildQuiz(currentConfig.materiKey, currentConfig.count);
+      });
+    });
+  </script>
+</body>
+</html>
+
+
